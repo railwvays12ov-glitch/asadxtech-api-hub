@@ -4,12 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ASDxTECH API Hub — Developer: Asad Rajar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <meta name="description" content="All ASDxTECH APIs in one hub. Instastalk, YouTube Info, MP4, MP3 and Search. Developer: Asad Rajar.">
 <style>
   :root{--bg:#08080f;--card:rgba(255,255,255,.04);--line:rgba(255,255,255,.09);--text:#f4f4f8;--muted:#a7a7b8;
     --green:#34e39a;--pink:#ff4d8d;--violet:#8b5cf6;--cyan:#22d3ee;--amber:#fbbf24;--red:#ff3b30}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Inter",system-ui,sans-serif;overflow-x:hidden}
   .orb{position:fixed;border-radius:50%;filter:blur(90px);opacity:.45;z-index:0;pointer-events:none}
   .orb1{width:420px;height:420px;background:#6d28d9;top:-170px;left:-130px}
   .orb2{width:380px;height:380px;background:#be185d;top:30%;right:-170px}
@@ -18,7 +21,7 @@
   .nav{max-width:880px;margin:0 auto;padding:11px 18px;display:flex;align-items:center;gap:11px}
   .logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:900;font-size:13px;color:#fff;
     background:linear-gradient(135deg,var(--violet),var(--pink));box-shadow:0 6px 20px rgba(219,39,119,.45)}
-  .brand{font-weight:800;font-size:15px}
+  .brand{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:16px;letter-spacing:.3px}
   .brand small{display:block;font-weight:500;color:var(--muted);font-size:10px;letter-spacing:1.8px}
   .status{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);
     border:1px solid var(--line);background:var(--card);padding:6px 12px;border-radius:999px}
@@ -26,10 +29,10 @@
   .dot.on{background:var(--green);box-shadow:0 0 9px var(--green)}
   main{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:0 18px 56px}
   .hero{text-align:center;padding:44px 0 8px}
-  h1{font-size:clamp(30px,6vw,46px);margin:0 0 8px;font-weight:900;letter-spacing:-.5px}
+  h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(32px,6vw,50px);margin:0 0 8px;font-weight:700;letter-spacing:-.5px}
   h1 .grad{background:linear-gradient(92deg,var(--cyan),var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
   .hero p{color:var(--muted);margin:0;font-size:15px}
-  .keybar{margin:26px auto 6px;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px;backdrop-filter:blur(12px)}
+  .keybar{margin:26px auto 6px;background:linear-gradient(160deg,rgba(139,92,246,.14),rgba(255,77,141,.06));border:1px solid rgba(139,92,246,.35);border-radius:16px;padding:15px;backdrop-filter:blur(12px);box-shadow:0 12px 36px rgba(0,0,0,.35)}
   .keybar label{font-size:11px;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase}
   .keyrow{display:flex;gap:8px;margin-top:8px}
   input{flex:1;min-width:0;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:10px;color:#fff;padding:11px 13px;font-size:14px;outline:none}
@@ -39,8 +42,8 @@
   button:hover{opacity:.92}button:active{transform:scale(.97)}
   button.ghost{background:rgba(255,255,255,.08);border:1px solid var(--line)}
   .rooms{margin-top:22px;display:flex;flex-direction:column;gap:12px}
-  .room{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;backdrop-filter:blur(12px);transition:border-color .18s}
-  .room.open{border-color:rgba(255,255,255,.24)}
+  .room{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:18px;overflow:hidden;backdrop-filter:blur(12px);transition:border-color .18s,box-shadow .18s;box-shadow:0 10px 34px rgba(0,0,0,.35)}
+  .room.open{border-color:rgba(139,92,246,.45);box-shadow:0 14px 44px rgba(0,0,0,.45),0 0 0 1px rgba(139,92,246,.15)}
   .room-head{width:100%;display:flex;align-items:center;gap:13px;padding:15px 17px;background:none;text-align:left;border-radius:0}
   .room-head:hover{opacity:1;background:rgba(255,255,255,.03)}
   .ricon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none}
@@ -51,7 +54,7 @@
   .mp4{background:linear-gradient(135deg,#f43f5e,#ea580c);box-shadow:0 8px 24px rgba(234,88,12,.32)}
   .info{background:linear-gradient(135deg,#8b5cf6,#6d28d9);box-shadow:0 8px 24px rgba(139,92,246,.35)}
   .search{background:linear-gradient(135deg,#10b981,#0d9488);box-shadow:0 8px 24px rgba(16,185,129,.3)}
-  .rname{font-size:16.5px;font-weight:800;color:#fff}
+  .rname{font-family:"Space Grotesk",sans-serif;font-size:17px;font-weight:700;color:#fff;letter-spacing:.2px}
   .rdesc{font-size:12.5px;color:var(--muted);margin-top:1px;font-weight:400}
   .rcount{margin-left:auto;font-size:11.5px;color:var(--muted);border:1px solid var(--line);padding:4px 10px;border-radius:999px;flex:none}
   .chev{color:var(--muted);transition:transform .2s;flex:none}
@@ -63,15 +66,15 @@
   .ep-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
   .method{font-size:10.5px;font-weight:800;letter-spacing:1px;color:#06281a;background:var(--green);padding:3px 8px;border-radius:6px}
   .method.free{color:#2a1c02;background:var(--amber)}
-  .path{font-family:ui-monospace,Menlo,monospace;font-size:14.5px;font-weight:700;word-break:break-all}
+  .path{font-family:"JetBrains Mono",monospace;font-size:14.5px;font-weight:700;word-break:break-all}
   .desc{color:var(--muted);font-size:13px;margin:6px 0 0;line-height:1.5}
   .params{margin-top:9px;display:flex;flex-wrap:wrap;gap:6px}
-  .param{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;border:1px solid var(--line);border-radius:7px;padding:4px 8px;color:#d8d8e4;background:rgba(0,0,0,.28)}
+  .param{font-family:"JetBrains Mono",monospace;font-size:11.5px;border:1px solid var(--line);border-radius:7px;padding:4px 8px;color:#d8d8e4;background:rgba(0,0,0,.28)}
   .param b{color:var(--cyan);font-weight:600}
   .try{margin-top:11px;display:flex;gap:8px}
   .try input{padding:10px 12px;font-size:13.5px}
   .out{display:none;margin-top:11px;background:#050508;border:1px solid var(--line);border-radius:11px;padding:13px;
-    font-family:ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.55;white-space:pre-wrap;word-break:break-all;
+    font-family:"JetBrains Mono",monospace;font-size:12.5px;line-height:1.55;white-space:pre-wrap;word-break:break-all;
     max-height:300px;overflow:auto;color:#b9f6d8}
   .out.show{display:block}
   footer{position:relative;z-index:1;text-align:center;color:var(--muted);padding:28px 18px 40px;border-top:1px solid var(--line);font-size:13.5px}
@@ -123,12 +126,9 @@ const ROOMS = [
     { path:'/api/profile', desc:'Full profile — name, bio, followers, following, posts, picture.', params:[['username','username or link']], input:'username', placeholder:'Instagram username' },
     { path:'/api/stories', desc:'Live stories with download URLs.', params:[['username','username']], input:'username', placeholder:'Instagram username' },
     { path:'/api/instastalk', desc:'Profile and stories together in one call.', params:[['username','username or link']], input:'username', placeholder:'Instagram username' },
-    { path:'/api/cookie-test', desc:'Checks whether the server Instagram cookie is valid.', params:[], input:null },
-    { path:'/api/health', desc:'API status. No key needed.', params:[], input:null, free:true },
   ]},
   { name:'YouTube Info API', desc:'Video title, channel, thumbnail', icon:'info', cls:'info', base:YT, endpoints:[
     { path:'/api/info', desc:'Video title, channel and thumbnail.', params:[['url','youtube link']], input:'url', placeholder:'Paste YouTube link' },
-    { path:'/api/health', desc:'API status. No key needed.', params:[], input:null, free:true },
   ]},
   { name:'YouTube MP4 API', desc:'Video download link, 360p with sound', icon:'play', cls:'mp4', base:YT, endpoints:[
     { path:'/api/mp4', desc:'MP4 download link, 360p with sound.', params:[['url','youtube link']], input:'url', placeholder:'Paste YouTube link' },
