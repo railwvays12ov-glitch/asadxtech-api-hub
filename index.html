@@ -195,7 +195,7 @@ function endpointEl(base, ep) {
 const roomsWrap = document.getElementById('rooms');
 ROOMS.forEach((room, i) => {
   const el = document.createElement('div');
-  el.className = 'room' + (i === 0 ? ' open' : '');
+  el.className = 'room';
   el.innerHTML = `
     <button class="room-head" type="button">
       <span class="ricon ${room.cls}">${ICONS[room.icon]}</span>
