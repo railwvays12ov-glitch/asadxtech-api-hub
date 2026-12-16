@@ -4,173 +4,144 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ASDxTECH API Hub — Developer: Asad Rajar</title>
-<meta name="description" content="All ASDxTECH APIs in one place. Instastalk API and YouTube API, parameter-based endpoints. Developer: Asad Rajar.">
+<meta name="description" content="All ASDxTECH APIs in one hub. Instastalk, YouTube Info, MP4, MP3 and Search. Developer: Asad Rajar.">
 <style>
-  :root{
-    --bg:#07070d; --card:rgba(255,255,255,.045); --line:rgba(255,255,255,.09);
-    --text:#f4f4f8; --muted:#a7a7b8; --green:#34e39a; --pink:#ff4d8d; --red:#ff3b30;
-    --violet:#8b5cf6; --cyan:#22d3ee; --amber:#fbbf24;
-  }
+  :root{--bg:#08080f;--card:rgba(255,255,255,.04);--line:rgba(255,255,255,.09);--text:#f4f4f8;--muted:#a7a7b8;
+    --green:#34e39a;--pink:#ff4d8d;--violet:#8b5cf6;--cyan:#22d3ee;--amber:#fbbf24;--red:#ff3b30}
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
-  .orb{position:fixed;border-radius:50%;filter:blur(90px);opacity:.5;z-index:0;pointer-events:none}
-  .orb1{width:480px;height:480px;background:#6d28d9;top:-180px;left:-140px}
-  .orb2{width:420px;height:420px;background:#be185d;top:20%;right:-180px}
-  .orb3{width:380px;height:380px;background:#0e7490;bottom:-160px;left:30%}
-  .grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
-    background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
-    background-size:44px 44px;mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%)}
-  header{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:rgba(7,7,13,.72);border-bottom:1px solid var(--line)}
-  .nav{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
-  .logo{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-weight:900;font-size:15px;color:#fff;
-    background:linear-gradient(135deg,var(--violet),var(--pink));box-shadow:0 6px 22px rgba(219,39,119,.45)}
-  .brand{font-weight:800;letter-spacing:.4px}
-  .brand small{display:block;font-weight:500;color:var(--muted);font-size:11px;letter-spacing:1.6px}
-  .nav nav{margin-left:auto;display:flex;gap:6px}
-  .nav nav a{color:var(--muted);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:9px}
-  .nav nav a:hover{color:#fff;background:rgba(255,255,255,.07)}
-  main{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 20px 70px}
-  .hero{text-align:center;padding:72px 0 40px}
-  .badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--card);
-    padding:7px 14px;border-radius:999px;font-size:13px;color:var(--muted)}
-  .dot{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px var(--amber)}
-  .dot.on{background:var(--green);box-shadow:0 0 10px var(--green)}
-  h1{font-size:clamp(38px,7vw,64px);line-height:1.05;margin:22px 0 14px;font-weight:900;letter-spacing:-.5px}
+  .orb{position:fixed;border-radius:50%;filter:blur(90px);opacity:.45;z-index:0;pointer-events:none}
+  .orb1{width:420px;height:420px;background:#6d28d9;top:-170px;left:-130px}
+  .orb2{width:380px;height:380px;background:#be185d;top:30%;right:-170px}
+  .orb3{width:340px;height:340px;background:#0e7490;bottom:-150px;left:32%}
+  header{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:rgba(8,8,15,.75);border-bottom:1px solid var(--line)}
+  .nav{max-width:880px;margin:0 auto;padding:11px 18px;display:flex;align-items:center;gap:11px}
+  .logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:900;font-size:13px;color:#fff;
+    background:linear-gradient(135deg,var(--violet),var(--pink));box-shadow:0 6px 20px rgba(219,39,119,.45)}
+  .brand{font-weight:800;font-size:15px}
+  .brand small{display:block;font-weight:500;color:var(--muted);font-size:10px;letter-spacing:1.8px}
+  .status{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);
+    border:1px solid var(--line);background:var(--card);padding:6px 12px;border-radius:999px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 9px var(--amber)}
+  .dot.on{background:var(--green);box-shadow:0 0 9px var(--green)}
+  main{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:0 18px 56px}
+  .hero{text-align:center;padding:44px 0 8px}
+  h1{font-size:clamp(30px,6vw,46px);margin:0 0 8px;font-weight:900;letter-spacing:-.5px}
   h1 .grad{background:linear-gradient(92deg,var(--cyan),var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero p{color:var(--muted);font-size:17px;max-width:620px;margin:0 auto;line-height:1.6}
-  .stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
-  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 26px;min-width:140px;backdrop-filter:blur(10px)}
-  .stat b{font-size:26px;display:block}
-  .stat span{color:var(--muted);font-size:13px}
-  .keybar{margin:44px auto 0;max-width:680px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;backdrop-filter:blur(12px);text-align:left}
-  .keybar label{font-size:13px;color:var(--muted);letter-spacing:.6px;text-transform:uppercase}
-  .keyrow{display:flex;gap:10px;margin-top:10px}
-  input{flex:1;min-width:0;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;color:#fff;padding:13px 15px;font-size:15px;outline:none}
+  .hero p{color:var(--muted);margin:0;font-size:15px}
+  .keybar{margin:26px auto 6px;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px;backdrop-filter:blur(12px)}
+  .keybar label{font-size:11px;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase}
+  .keyrow{display:flex;gap:8px;margin-top:8px}
+  input{flex:1;min-width:0;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:10px;color:#fff;padding:11px 13px;font-size:14px;outline:none}
   input:focus{border-color:var(--violet)}
-  .keybar small{color:var(--muted);display:block;margin-top:10px;line-height:1.5}
-  section.api{margin-top:64px}
-  .api-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-  .api-icon{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:26px;flex:none}
-  .ig{background:linear-gradient(135deg,#f59e0b,#ec4899,#8b5cf6);box-shadow:0 10px 30px rgba(236,72,153,.4)}
-  .yt{background:linear-gradient(135deg,#ff3b30,#b91c1c);box-shadow:0 10px 30px rgba(255,59,48,.35)}
-  .api-head h2{margin:0;font-size:30px}
-  .api-head p{margin:3px 0 0;color:var(--muted)}
-  .base{margin-left:auto;font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--cyan);
-    border:1px solid var(--line);background:rgba(0,0,0,.3);padding:9px 13px;border-radius:10px;word-break:break-all}
-  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px;margin-top:22px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;backdrop-filter:blur(12px);transition:transform .18s,border-color .18s}
-  .card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.22)}
-  .method{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1px;color:#06281a;background:var(--green);
-    padding:4px 9px;border-radius:7px}
-  .method.free{color:#2a1c02;background:var(--amber)}
-  .path{font-family:ui-monospace,Menlo,monospace;font-size:16px;font-weight:700;margin:12px 0 6px;word-break:break-all}
-  .desc{color:var(--muted);font-size:14px;line-height:1.55;margin:0}
-  .params{margin-top:14px;display:flex;flex-wrap:wrap;gap:7px}
-  .param{font-family:ui-monospace,Menlo,monospace;font-size:12px;border:1px solid var(--line);border-radius:8px;padding:5px 9px;color:#d8d8e4;background:rgba(0,0,0,.28)}
-  .param b{color:var(--cyan);font-weight:600}
-  .try{margin-top:16px;display:flex;gap:8px}
-  .try input{padding:11px 13px;font-size:14px}
-  button{border:0;cursor:pointer;border-radius:12px;padding:11px 18px;font-weight:700;font-size:14px;color:#fff;
-    background:linear-gradient(135deg,var(--violet),var(--pink));transition:opacity .15s,transform .15s}
-  button:hover{opacity:.92} button:active{transform:scale(.97)}
+  button{border:0;cursor:pointer;border-radius:10px;padding:10px 16px;font-weight:700;font-size:13.5px;color:#fff;
+    background:linear-gradient(135deg,var(--violet),var(--pink));transition:opacity .15s,transform .15s;flex:none}
+  button:hover{opacity:.92}button:active{transform:scale(.97)}
   button.ghost{background:rgba(255,255,255,.08);border:1px solid var(--line)}
-  .out{display:none;margin-top:14px;background:#050508;border:1px solid var(--line);border-radius:12px;padding:14px;
+  .rooms{margin-top:22px;display:flex;flex-direction:column;gap:12px}
+  .room{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;backdrop-filter:blur(12px);transition:border-color .18s}
+  .room.open{border-color:rgba(255,255,255,.24)}
+  .room-head{width:100%;display:flex;align-items:center;gap:13px;padding:15px 17px;background:none;text-align:left;border-radius:0}
+  .room-head:hover{opacity:1;background:rgba(255,255,255,.03)}
+  .ricon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none}
+  .ricon svg{width:22px;height:22px}
+  .ig{background:linear-gradient(135deg,#f59e0b,#ec4899,#8b5cf6);box-shadow:0 8px 24px rgba(236,72,153,.38)}
+  .yt{background:linear-gradient(135deg,#ff3b30,#b91c1c);box-shadow:0 8px 24px rgba(255,59,48,.32)}
+  .mp3{background:linear-gradient(135deg,#06b6d4,#2563eb);box-shadow:0 8px 24px rgba(37,99,235,.35)}
+  .mp4{background:linear-gradient(135deg,#f43f5e,#ea580c);box-shadow:0 8px 24px rgba(234,88,12,.32)}
+  .info{background:linear-gradient(135deg,#8b5cf6,#6d28d9);box-shadow:0 8px 24px rgba(139,92,246,.35)}
+  .search{background:linear-gradient(135deg,#10b981,#0d9488);box-shadow:0 8px 24px rgba(16,185,129,.3)}
+  .rname{font-size:16.5px;font-weight:800;color:#fff}
+  .rdesc{font-size:12.5px;color:var(--muted);margin-top:1px;font-weight:400}
+  .rcount{margin-left:auto;font-size:11.5px;color:var(--muted);border:1px solid var(--line);padding:4px 10px;border-radius:999px;flex:none}
+  .chev{color:var(--muted);transition:transform .2s;flex:none}
+  .room.open .chev{transform:rotate(180deg)}
+  .room-body{display:none;border-top:1px solid var(--line);padding:6px 17px 16px}
+  .room.open .room-body{display:block}
+  .ep{padding:14px 0;border-bottom:1px dashed rgba(255,255,255,.08)}
+  .ep:last-child{border-bottom:0;padding-bottom:2px}
+  .ep-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .method{font-size:10.5px;font-weight:800;letter-spacing:1px;color:#06281a;background:var(--green);padding:3px 8px;border-radius:6px}
+  .method.free{color:#2a1c02;background:var(--amber)}
+  .path{font-family:ui-monospace,Menlo,monospace;font-size:14.5px;font-weight:700;word-break:break-all}
+  .desc{color:var(--muted);font-size:13px;margin:6px 0 0;line-height:1.5}
+  .params{margin-top:9px;display:flex;flex-wrap:wrap;gap:6px}
+  .param{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;border:1px solid var(--line);border-radius:7px;padding:4px 8px;color:#d8d8e4;background:rgba(0,0,0,.28)}
+  .param b{color:var(--cyan);font-weight:600}
+  .try{margin-top:11px;display:flex;gap:8px}
+  .try input{padding:10px 12px;font-size:13.5px}
+  .out{display:none;margin-top:11px;background:#050508;border:1px solid var(--line);border-radius:11px;padding:13px;
     font-family:ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.55;white-space:pre-wrap;word-break:break-all;
-    max-height:320px;overflow:auto;color:#b9f6d8}
+    max-height:300px;overflow:auto;color:#b9f6d8}
   .out.show{display:block}
-  footer{position:relative;z-index:1;text-align:center;color:var(--muted);padding:34px 20px 44px;border-top:1px solid var(--line);font-size:14px}
+  footer{position:relative;z-index:1;text-align:center;color:var(--muted);padding:28px 18px 40px;border-top:1px solid var(--line);font-size:13.5px}
   footer b{color:#fff}
-  @media(max-width:640px){.base{margin-left:0}.nav nav a{padding:8px 8px;font-size:13px}}
 </style>
 </head>
 <body>
 <div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
-<div class="grid-bg"></div>
 
 <header>
   <div class="nav">
     <div class="logo">AS</div>
     <div class="brand">ASDxTECH<small>API HUB</small></div>
-    <nav>
-      <a href="#instastalk">Instastalk</a>
-      <a href="#youtube">YouTube</a>
-    </nav>
+    <div class="status"><span class="dot" id="statusDot"></span><span id="statusText">Checking…</span></div>
   </div>
 </header>
 
 <main>
   <div class="hero">
-    <span class="badge"><span class="dot" id="statusDot"></span><span id="statusText">Checking API status…</span></span>
-    <h1>All APIs.<br><span class="grad">One Hub.</span></h1>
-    <p>Parameter-based APIs by <b style="color:#fff">Asad Rajar</b>. Pick an API, add your key, and call the endpoint — clean JSON, every time.</p>
-    <div class="stats">
-      <div class="stat"><b>2</b><span>APIs</span></div>
-      <div class="stat"><b>11</b><span>Endpoints</span></div>
-      <div class="stat"><b>JSON</b><span>Responses</span></div>
-    </div>
+    <h1>All APIs. <span class="grad">One Hub.</span></h1>
+    <p>Developer: <b style="color:#fff">Asad Rajar</b> · Tap an API room to open its endpoints.</p>
+  </div>
 
-    <div class="keybar">
-      <label for="apiKey">Your API key</label>
-      <div class="keyrow">
-        <input id="apiKey" type="password" placeholder="Paste your API key to try endpoints" autocomplete="off">
-        <button class="ghost" id="toggleKey" type="button">Show</button>
-      </div>
-      <small>The key stays in your browser only and is added as <code>?key=</code> when you press Try. Never share a link that contains your key.</small>
+  <div class="keybar">
+    <label for="apiKey">Your API key</label>
+    <div class="keyrow">
+      <input id="apiKey" type="password" placeholder="Paste your API key — it stays in your browser" autocomplete="off">
+      <button class="ghost" id="toggleKey" type="button">Show</button>
     </div>
   </div>
 
-  <section class="api" id="instastalk">
-    <div class="api-head">
-      <div class="api-icon ig">📸</div>
-      <div>
-        <h2>Instastalk API</h2>
-        <p>Instagram profile and stories by username.</p>
-      </div>
-      <div class="base">asadxtech-instastalk.vercel.app</div>
-    </div>
-    <div class="cards" id="igCards"></div>
-  </section>
-
-  <section class="api" id="youtube">
-    <div class="api-head">
-      <div class="api-icon yt">▶️</div>
-      <div>
-        <h2>YouTube API</h2>
-        <p>Video info, MP4, MP3 and search by parameter.</p>
-      </div>
-      <div class="base">asadxtech-youtube.vercel.app</div>
-    </div>
-    <div class="cards" id="ytCards"></div>
-  </section>
+  <div class="rooms" id="rooms"></div>
 </main>
 
 <footer>Developer: <b>Asad Rajar</b> · ASDxTECH API Hub</footer>
 
 <script>
-const APIS = {
-  igCards: {
-    base: 'https://asadxtech-instastalk.vercel.app',
-    endpoints: [
-      { path:'/api/profile', desc:'Full profile details — name, bio, followers, following, posts, picture.', params:[['username','instagram username or link']], input:'username', placeholder:'e.g. instagram' },
-      { path:'/api/stories', desc:'Live stories with download URLs, when the account has stories up.', params:[['username','instagram username']], input:'username', placeholder:'e.g. instagram' },
-      { path:'/api/instastalk', desc:'Profile and stories together in one call.', params:[['username','instagram username or link']], input:'username', placeholder:'e.g. instagram' },
-      { path:'/api/cookie-test', desc:'Checks whether the server Instagram cookie is still valid.', params:[], input:null },
-      { path:'/api/health', desc:'API status. No key needed.', params:[], input:null, free:true },
-    ]
-  },
-  ytCards: {
-    base: 'https://asadxtech-youtube.vercel.app',
-    endpoints: [
-      { path:'/api/info', desc:'Video title, channel and thumbnail.', params:[['url','youtube link']], input:'url', placeholder:'Paste a YouTube link' },
-      { path:'/api/mp4', desc:'MP4 download link, 360p with sound.', params:[['url','youtube link']], input:'url', placeholder:'Paste a YouTube link' },
-      { path:'/api/mp3', desc:'MP3 audio download link.', params:[['url','youtube link']], input:'url', placeholder:'Paste a YouTube link' },
-      { path:'/api/search', desc:'Search YouTube videos by words.', params:[['query','search words']], input:'query', placeholder:'e.g. lofi beats' },
-      { path:'/api/download', desc:'MP4 or MP3 with a format parameter.', params:[['url','youtube link'],['format','mp4 or mp3']], input:'url', placeholder:'Paste a YouTube link', extra:'format=mp4' },
-      { path:'/api/health', desc:'API status. No key needed.', params:[], input:null, free:true },
-    ]
-  }
+const ICONS = {
+  camera:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="#fff" stroke="none"/></svg>',
+  info:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1" fill="#fff" stroke="none"/></svg>',
+  play:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5.5v13l11-6.5z"/></svg>',
+  music:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg>',
+  search:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>',
 };
+const IG = 'https://asadxtech-instastalk.vercel.app';
+const YT = 'https://asadxtech-youtube.vercel.app';
+const ROOMS = [
+  { name:'Instastalk API', desc:'Instagram profile and stories', icon:'camera', cls:'ig', base:IG, endpoints:[
+    { path:'/api/profile', desc:'Full profile — name, bio, followers, following, posts, picture.', params:[['username','username or link']], input:'username', placeholder:'Instagram username' },
+    { path:'/api/stories', desc:'Live stories with download URLs.', params:[['username','username']], input:'username', placeholder:'Instagram username' },
+    { path:'/api/instastalk', desc:'Profile and stories together in one call.', params:[['username','username or link']], input:'username', placeholder:'Instagram username' },
+    { path:'/api/cookie-test', desc:'Checks whether the server Instagram cookie is valid.', params:[], input:null },
+    { path:'/api/health', desc:'API status. No key needed.', params:[], input:null, free:true },
+  ]},
+  { name:'YouTube Info API', desc:'Video title, channel, thumbnail', icon:'info', cls:'info', base:YT, endpoints:[
+    { path:'/api/info', desc:'Video title, channel and thumbnail.', params:[['url','youtube link']], input:'url', placeholder:'Paste YouTube link' },
+    { path:'/api/health', desc:'API status. No key needed.', params:[], input:null, free:true },
+  ]},
+  { name:'YouTube MP4 API', desc:'Video download link, 360p with sound', icon:'play', cls:'mp4', base:YT, endpoints:[
+    { path:'/api/mp4', desc:'MP4 download link, 360p with sound.', params:[['url','youtube link']], input:'url', placeholder:'Paste YouTube link' },
+    { path:'/api/download', desc:'Same, with a format parameter.', params:[['url','youtube link'],['format','mp4']], input:'url', placeholder:'Paste YouTube link', extra:'format=mp4' },
+  ]},
+  { name:'YouTube MP3 API', desc:'Audio download link', icon:'music', cls:'mp3', base:YT, endpoints:[
+    { path:'/api/mp3', desc:'MP3 audio download link.', params:[['url','youtube link']], input:'url', placeholder:'Paste YouTube link' },
+    { path:'/api/download', desc:'Same, with a format parameter.', params:[['url','youtube link'],['format','mp3']], input:'url', placeholder:'Paste YouTube link', extra:'format=mp3' },
+  ]},
+  { name:'YouTube Search API', desc:'Search videos by words', icon:'search', cls:'search', base:YT, endpoints:[
+    { path:'/api/search', desc:'Search YouTube videos.', params:[['query','search words']], input:'query', placeholder:'Search words' },
+  ]},
+];
 
 const keyInput = document.getElementById('apiKey');
 document.getElementById('toggleKey').onclick = (e) => {
@@ -179,19 +150,18 @@ document.getElementById('toggleKey').onclick = (e) => {
   e.target.textContent = show ? 'Hide' : 'Show';
 };
 
-function card(base, ep) {
+function endpointEl(base, ep) {
   const el = document.createElement('div');
-  el.className = 'card';
+  el.className = 'ep';
   const params = ep.params.map(p => `<span class="param"><b>${p[0]}</b> ${p[1]}</span>`).join('')
     + (ep.free ? '' : '<span class="param"><b>key</b> your api key</span>');
   el.innerHTML = `
-    <span class="method${ep.free ? ' free' : ''}">GET${ep.free ? ' · NO KEY' : ''}</span>
-    <div class="path">${ep.path}</div>
+    <div class="ep-top"><span class="method${ep.free ? ' free' : ''}">GET${ep.free ? ' · NO KEY' : ''}</span><span class="path">${ep.path}</span></div>
     <p class="desc">${ep.desc}</p>
     <div class="params">${params}</div>
     <div class="try">
       ${ep.input ? `<input placeholder="${ep.placeholder}">` : ''}
-      <button type="button">Try</button>
+      <button type="button">Test</button>
       <button type="button" class="ghost">Copy URL</button>
     </div>
     <div class="out"></div>`;
@@ -212,9 +182,7 @@ function card(base, ep) {
       const r = await fetch(buildUrl());
       const data = await r.json().catch(() => null);
       out.textContent = data ? JSON.stringify(data, null, 2).slice(0, 4000) : ('HTTP ' + r.status);
-    } catch (e) {
-      out.textContent = 'Request failed: ' + e.message;
-    }
+    } catch (e) { out.textContent = 'Request failed: ' + e.message; }
   };
   el.querySelectorAll('button')[1].onclick = async (e) => {
     try { await navigator.clipboard.writeText(buildUrl()); e.target.textContent = 'Copied'; }
@@ -224,24 +192,35 @@ function card(base, ep) {
   return el;
 }
 
-for (const [id, api] of Object.entries(APIS)) {
-  const wrap = document.getElementById(id);
-  api.endpoints.forEach(ep => wrap.appendChild(card(api.base, ep)));
-}
+const roomsWrap = document.getElementById('rooms');
+ROOMS.forEach((room, i) => {
+  const el = document.createElement('div');
+  el.className = 'room' + (i === 0 ? ' open' : '');
+  el.innerHTML = `
+    <button class="room-head" type="button">
+      <span class="ricon ${room.cls}">${ICONS[room.icon]}</span>
+      <span><span class="rname">${room.name}</span><div class="rdesc">${room.desc}</div></span>
+      <span class="rcount">${room.endpoints.length} endpoint${room.endpoints.length > 1 ? 's' : ''}</span>
+      <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="room-body"></div>`;
+  const body = el.querySelector('.room-body');
+  room.endpoints.forEach(ep => body.appendChild(endpointEl(room.base, ep)));
+  el.querySelector('.room-head').onclick = () => el.classList.toggle('open');
+  roomsWrap.appendChild(el);
+});
 
 (async () => {
   const dot = document.getElementById('statusDot');
   const text = document.getElementById('statusText');
   try {
     const [a, b] = await Promise.all([
-      fetch(APIS.igCards.base + '/api/health').then(r => r.json()),
-      fetch(APIS.ytCards.base + '/api/health').then(r => r.json()),
+      fetch(IG + '/api/health').then(r => r.json()),
+      fetch(YT + '/api/health').then(r => r.json()),
     ]);
     if (a.ok && b.ok) { dot.classList.add('on'); text.textContent = 'All APIs online'; }
     else text.textContent = 'One API needs attention';
-  } catch (_) {
-    text.textContent = 'Status check failed';
-  }
+  } catch (_) { text.textContent = 'Status check failed'; }
 })();
 </script>
 </body>
