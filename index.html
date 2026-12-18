@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<meta name="description" content="All ASDxTECH APIs in one hub. Instastalk, YouTube Info, MP4, MP3 and Search. Developer: Asad Rajar.">
+<meta name="description" content="All ASDxTECH APIs in one hub. Instastalk, Instagram Downloader, YouTube, YouTube Stalk and TikTok Stalk. Developer: Asad Rajar.">
 <style>
   :root{--bg:#08080f;--card:rgba(255,255,255,.04);--line:rgba(255,255,255,.09);--text:#f4f4f8;--muted:#a7a7b8;
     --green:#34e39a;--pink:#ff4d8d;--violet:#8b5cf6;--cyan:#22d3ee;--amber:#fbbf24;--red:#ff3b30}
@@ -54,6 +54,9 @@
   .mp4{background:linear-gradient(135deg,#f43f5e,#ea580c);box-shadow:0 8px 24px rgba(234,88,12,.32)}
   .info{background:linear-gradient(135deg,#8b5cf6,#6d28d9);box-shadow:0 8px 24px rgba(139,92,246,.35)}
   .search{background:linear-gradient(135deg,#10b981,#0d9488);box-shadow:0 8px 24px rgba(16,185,129,.3)}
+  .igdl{background:linear-gradient(135deg,#ec4899,#f43f5e,#f59e0b);box-shadow:0 8px 24px rgba(244,63,94,.35)}
+  .ytstalk{background:linear-gradient(135deg,#dc2626,#7c2d12);box-shadow:0 8px 24px rgba(220,38,38,.35)}
+  .ttstalk{background:linear-gradient(135deg,#111827,#0f766e,#db2777);box-shadow:0 8px 24px rgba(15,118,110,.35)}
   .rname{font-family:"Space Grotesk",sans-serif;font-size:17px;font-weight:700;color:#fff;letter-spacing:.2px}
   .rdesc{font-size:12.5px;color:var(--muted);margin-top:1px;font-weight:400}
   .rcount{margin-left:auto;font-size:11.5px;color:var(--muted);border:1px solid var(--line);padding:4px 10px;border-radius:999px;flex:none}
@@ -117,10 +120,16 @@ const ICONS = {
   info:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1" fill="#fff" stroke="none"/></svg>',
   play:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5.5v13l11-6.5z"/></svg>',
   music:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg>',
+  download:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>',
+  user:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>',
+  note:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>',
   search:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>',
 };
 const IG = 'https://asadxtech-instastalk.vercel.app';
 const YT = 'https://asadxtech-youtube.vercel.app';
+const IGDL = 'https://asadxtech-insta-downloader.vercel.app';
+const YTS = 'https://asadxtech-youtube-stalk.vercel.app';
+const TTS = 'https://asadxtech-tiktok-stalk.vercel.app';
 const ROOMS = [
   { name:'Instastalk API', desc:'Instagram profile and stories', icon:'camera', cls:'ig', base:IG, endpoints:[
     { path:'/api/profile', desc:'Full profile — name, bio, followers, following, posts, picture.', params:[['username','username or link']], input:'username', placeholder:'Instagram username' },
@@ -140,6 +149,17 @@ const ROOMS = [
   ]},
   { name:'YouTube Search API', desc:'Search videos by words', icon:'search', cls:'search', base:YT, endpoints:[
     { path:'/api/search', desc:'Search YouTube videos.', params:[['query','search words']], input:'query', placeholder:'Search words' },
+  ]},
+  { name:'Instagram Downloader API', desc:'Post and reel download links', icon:'download', cls:'igdl', base:IGDL, endpoints:[
+    { path:'/api/download', desc:'Media download links for an Instagram post or reel.', params:[['url','instagram link']], input:'url', placeholder:'Paste Instagram post/reel link' },
+    { path:'/api/info', desc:'Post info — author, caption, thumbnail, media type.', params:[['url','instagram link']], input:'url', placeholder:'Paste Instagram post/reel link' },
+  ]},
+  { name:'YouTube Stalk API', desc:'Channel profile and latest videos', icon:'user', cls:'ytstalk', base:YTS, endpoints:[
+    { path:'/api/channel', desc:'Channel name, avatar, banner, subscribers, videos, views.', params:[['username','@handle or channel link']], input:'username', placeholder:'@handle or channel link' },
+    { path:'/api/videos', desc:'Latest videos of a channel.', params:[['username','@handle or channel link']], input:'username', placeholder:'@handle or channel link' },
+  ]},
+  { name:'TikTok Stalk API', desc:'TikTok profile lookup', icon:'note', cls:'ttstalk', base:TTS, endpoints:[
+    { path:'/api/profile', desc:'Nickname, avatar, followers, following, likes, videos, bio.', params:[['username','username or profile link']], input:'username', placeholder:'TikTok username' },
   ]},
 ];
 
@@ -214,11 +234,14 @@ ROOMS.forEach((room, i) => {
   const dot = document.getElementById('statusDot');
   const text = document.getElementById('statusText');
   try {
-    const [a, b] = await Promise.all([
+    const [a, b, c, d, e] = await Promise.all([
       fetch(IG + '/api/health').then(r => r.json()),
       fetch(YT + '/api/health').then(r => r.json()),
+      fetch(IGDL + '/api/health').then(r => r.json()),
+      fetch(YTS + '/api/health').then(r => r.json()),
+      fetch(TTS + '/api/health').then(r => r.json()),
     ]);
-    if (a.ok && b.ok) { dot.classList.add('on'); text.textContent = 'All APIs online'; }
+    if (a.ok && b.ok && c.ok && d.ok && e.ok) { dot.classList.add('on'); text.textContent = 'All APIs online'; }
     else text.textContent = 'One API needs attention';
   } catch (_) { text.textContent = 'Status check failed'; }
 })();
